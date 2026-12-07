@@ -2,6 +2,8 @@ import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 const files=new Map([
  ['/',['index.html','text/html; charset=utf-8']],
+ ['/art/icon.png',['art/icon.png','image/png']],
+ ['/art/cover.webp',['art/cover.webp','image/webp']],
  ['/style.css',['style.css','text/css; charset=utf-8']],
  ...['app','logic','map','terrain','config.local'].map(name=>['/'+name+'.mjs',[name+'.mjs','text/javascript; charset=utf-8']]),
  ['/vendor/astronomy.browser.min.js',['vendor/astronomy.browser.min.js','text/javascript; charset=utf-8']]

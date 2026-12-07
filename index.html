@@ -13,7 +13,7 @@
 </head>
 <body>
 <main>
-<header><div class="identity"><span class="logo" aria-hidden="true">◐</span><div><h1>抬頭寶</h1><p>SKYSUMMIT</p></div></div><span class="badge">觀測原型</span></header>
+<header><div class="identity"><button class="logo" id="cover-open" type="button" aria-label="查看抬頭寶封面"><img alt="" src="./art/icon.png" width="42" height="42"></button><div><h1>抬頭寶</h1><p>SKYSUMMIT</p></div></div><span class="badge">觀測原型</span></header>
 <section class="view" aria-label="方向觀測窗">
   <canvas id="sky" aria-hidden="true"></canvas>
   <div class="view-top"><span id="site">臺中 · 固定測試點</span><span id="time"></span></div>
@@ -29,5 +29,10 @@
 <p class="privacy">定位只留在這個頁面，不記錄軌跡。未載入地形時，只以幾何地平線判斷，不保證肉眼可見。</p>
 <noscript>請開啟 JavaScript 才能計算月亮位置。</noscript>
 </main>
+<dialog id="welcome" aria-labelledby="cover-heading">
+  <img class="cover-art" src="./art/cover.webp" alt="">
+  <div class="cover-title"><p>SKYSUMMIT</p><h2 id="cover-heading">抬頭寶</h2><p class="cover-tagline">白天認山，晚上認星。</p></div>
+  <div class="cover-bottom"><button id="cover-start" type="button">開始觀測</button><p>天體位置在裝置上計算，不記錄軌跡。</p></div>
+</dialog>
 </body>
 </html>

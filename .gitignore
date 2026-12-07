@@ -4,3 +4,8 @@ config.local.mjs
 *.log
 
 .verify/
+android/.gradle/
+android/**/build/
+android/local.properties
+*.jks
+*.keystore

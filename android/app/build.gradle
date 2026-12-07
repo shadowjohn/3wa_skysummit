@@ -1,0 +1,30 @@
+plugins {
+    id 'com.android.application'
+}
+android {
+    namespace 'tw.wa3.skysummit'
+    compileSdk 35
+    buildFeatures { buildConfig true }
+    defaultConfig {
+        applicationId 'tw.wa3.skysummit'
+        minSdk 30
+        // Local preview APK; recheck current Store requirements before publishing.
+        targetSdk 34
+        versionCode 1
+        versionName '0.1.0-preview'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets.main.assets.srcDir layout.buildDirectory.dir('skysummit-assets')
+}
+tasks.register('stageSkySummit', Sync) {
+    final def rootWeb = rootProject.file('../dist')
+    from(rootWeb) { include 'index.html', 'style.css', 'app.mjs', 'logic.mjs', 'map.mjs', 'terrain.mjs', 'art/*', 'vendor/astronomy.browser.min.js' }
+    into layout.buildDirectory.dir('skysummit-assets')
+    doFirst {
+        if (!new File(rootWeb, 'vendor/astronomy.browser.min.js').isFile()) throw new GradleException('Run npm ci and npm run build in the repository root.')
+    }
+}
+tasks.named('preBuild').configure { dependsOn 'stageSkySummit' }

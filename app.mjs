@@ -114,10 +114,14 @@ function stopSensor(){
   $('sensors').setAttribute('aria-pressed','false');
 }
 function onOrientation(e) {
+  if(inAndroid)return;
   if(!sensor||(!e.absolute&&!Number.isFinite(e.webkitCompassHeading)&&e.type!=='deviceorientationabsolute'))return;
   const alpha=!e.absolute&&Number.isFinite(e.webkitCompassHeading)?360-e.webkitCompassHeading:e.alpha;
   const q=deviceLook(alpha,e.beta,e.gamma);
   if(!q)return;
+  acceptPose(q);
+}
+function acceptPose(q){
   if(!lastRaw) $('hint').textContent='手機指向中。把背面朝向目標；方位可能受磁場影響，可對準已知月亮再校正。';
   lastRaw=q;
   camera={az:wrapAz(q.az+align),alt:clamp(q.alt,-88,89)};
@@ -156,6 +160,14 @@ $('gps').onclick=()=>{
 };
 $('sensors').onclick=async()=>{
   if(sensor){stopSensor();$('hint').textContent='已切回手動拖曳。';return;}
+  if(inAndroid) {
+    if(window.skyNativeRotationAvailable===false){document.getElementById("hint").textContent="裝置未提供指南針旋轉資料，可繼續拖曳。";return;}
+    sensor=true;
+    document.getElementById("sensors").setAttribute("aria-pressed","true");
+    document.getElementById("hint").textContent="等待手機的方位資料…";
+    setTimeout(()=>{if(sensor&&!lastRaw){stopSensor();document.getElementById("hint").textContent="未收到方位資料，可以手動拖曳。";}},2400);
+    return;
+  }
   if(!window.DeviceOrientationEvent){$('hint').textContent='沒有裝置方向資訊，可繼續手動拖曳。';return;}
   try {
     if(typeof DeviceOrientationEvent.requestPermission==='function' &&
@@ -211,3 +223,14 @@ if(A){
   $('hint').textContent='找不到天文引擎，請先完成 npm ci 和 npm run build。';
   for(const id of ['moon','demo','now','gps','sensors','align','terrain'])$(id).disabled=true;
 }
+
+// Native shell forwards only its local sensor angles. Web retains its browser sensor mode.
+const inAndroid=location.hostname==='appassets.androidplatform.net';
+const cover=$('welcome');
+$('cover-open').onclick=()=>cover.showModal();
+if(inAndroid) cover.showModal();
+$('cover-start').onclick=()=>{cover.close();};
+window.addEventListener('skysummit-pose',e=>{
+  if(!inAndroid||!sensor||!Number.isFinite(e.detail?.az)||!Number.isFinite(e.detail?.alt))return;
+  acceptPose(e.detail);
+});

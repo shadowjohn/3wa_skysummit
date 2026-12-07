@@ -16,3 +16,17 @@ button,summary,select{font:inherit}button,select{min-height:44px;padding:7px 12p
 .controls{gap:6px;flex-wrap:wrap}.controls button,.controls select{font-size:13px}
 .hint,.privacy,details{margin-top:10px}.privacy{font-size:12px}summary{cursor:pointer;color:var(--accent)}#e8{height:260px;margin-top:8px;position:relative;background:#241b2a;border-radius:12px}#map-card:not([open]) #e8{height:0}.terrain-credit{font-size:11px;color:var(--muted);padding-top:4px}.terrain-credit:empty{display:none}
 @media(max-width:380px){main{width:calc(100% - 20px)}button{padding-inline:8px}.controls{gap:4px}}
+
+#cover-open.logo{padding:0;width:42px;height:42px;min-height:42px;display:grid;place-items:center;font:inherit;border-radius:12px;border:1px solid #80656d;background:#2b2032;overflow:hidden}
+#cover-open img{width:100%;height:100%;object-fit:cover}
+#welcome{position:fixed;inset:0;max-width:none;max-height:none;width:min(100%,530px);height:100%;height:100dvh;margin:auto;padding:0;border:0;background:#151022;color:#fff5ec;overflow:hidden;isolation:isolate}
+#welcome::backdrop{background:#100e1be8}
+.cover-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;z-index:-2}
+#welcome:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#120d22b0,transparent 30%,transparent 62%,#130d22eb)}
+.cover-title{padding:max(33px,calc(env(safe-area-inset-top) + 20px)) 26px 0}
+.cover-title p{color:#ffe5c3;font-size:12px;font-weight:700;letter-spacing:.25em}
+.cover-title h2{font-size:clamp(47px,10vw,64px);font-weight:800;letter-spacing:.09em;line-height:1.2;margin:7px 0 8px;text-shadow:0 2px 15px #130d22a0}
+.cover-title .cover-tagline{font-weight:500;letter-spacing:.12em;color:#fff2e2;font-size:14px}
+.cover-bottom{position:absolute;bottom:0;left:0;right:0;padding:0 24px max(24px,calc(env(safe-area-inset-bottom) + 18px))}
+#cover-start{width:100%;height:54px;border-color:#f7d4a6;border-radius:27px;background:#f4cfaa;color:#251727;font-weight:730;display:block}
+.cover-bottom p{text-align:center;color:#f2decf;font-size:12px;margin-top:12px}

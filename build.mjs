@@ -10,4 +10,6 @@ await copyFile(path.join(root,'node_modules','astronomy-engine',vendor),path.joi
 let config='export const cesiumPublicToken = "";\n';
 try {config=await readFile(path.join(root,'config.local.mjs'),'utf8');} catch(e){if(e.code!=='ENOENT')throw e;}
 await writeFile(path.join(output,'config.local.mjs'),config);
+await mkdir(path.join(output,'art'),{recursive:true});
+for(const f of ['cover.webp','icon.png']) await copyFile(path.join(root,'art',f),path.join(output,'art',f));
 console.log('Ready: dist/');

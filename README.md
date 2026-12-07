@@ -30,3 +30,11 @@ npm.cmd start
 - 下一階段：正式手機感測器實測、接已核對的山峰名錄與海拔來源，同一觀測點驗兩座可見山和一座被遮山，對照 DEM、照片及真北。
 
 天文計算：[Astronomy Engine 2.1.19](https://github.com/cosinekitty/astronomy)（MIT，發佈檔保留原始授權）。星表首顆亮星：[SIMBAD Sirius](https://simbad.cds.unistra.fr/simbad/sim-id?Ident=Sirius)。
+
+## Android 試玩 APK
+
+同一套天空圖包在 Android App 內，開啟就看到看板娘封面。「開始觀測」後可手動拖曳，或點「手機指向」接 Android 旋轉感測器；磁北仍可能有偏差，戶外可以用「對月校正」。GPS 只有點定位才請求權限，不儲存。開封面和天文計算可離線；E8 與地形需要連線。
+
+Android 11（API 30）以上。Windows 編譯需要 JDK 17+、Android SDK 35、Gradle 8.11.1。先在根目錄 `npm.cmd ci` 與 `npm.cmd run build`，再到 `android/` 執行 `gradle :app:assembleDebug`。APK 位於 `android/app/build/outputs/apk/debug/app-debug.apk`，是開發簽章的試玩檔，不是商店版。打包刻意排除本機 ion token；Android 試玩使用臺灣 DTM。尚需 Android 實機驗證方向、定位和地形。
+
+看板娘與圖示原始提示詞見 [avatar_prompt.md](avatar_prompt.md)，App 用圖位於 `art/`。
