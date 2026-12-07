@@ -6,6 +6,14 @@
 
 目前試玩版：**0.0.2**（建置 **20261207.002**）。[開發沿革](history.md) · [版本變更](changelog.md) · [看板娘原始提示詞](avatar_prompt.md)
 
+## 畫面預覽
+
+| 觀星・找月亮 | 目前位置・EasyMap8 | 指北針 |
+| :---: | :---: | :---: |
+| <a href="docs/screenshots/sky.png"><img src="docs/screenshots/sky.png" width="230" alt="觀星頁的月亮、山稜和找月亮箭頭"></a> | <a href="docs/screenshots/map.png"><img src="docs/screenshots/map.png" width="230" alt="EasyMap8 地圖上的示範定位與朝向"></a> | <a href="docs/screenshots/compass.png"><img src="docs/screenshots/compass.png" width="230" alt="指北針以示範感測資料顯示真北與手機朝向"></a> |
+
+以上為 0.0.2 的手機版面截圖。觀星畫面使用月相演示，定位與羅盤使用示範資料，未使用實機相機。底圖：[© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。
+
 ## 怎麼玩
 
 - **觀星 AR**：Android 開啟即用目前時間與手機指向，並嘗試載入地形。相機與位置第一次仍需系統許可。後置相機透明度預設 50%，0% 是原畫，100% 隱藏畫面；相機開關可以完全停止預覽。可從左上角重看封面。
