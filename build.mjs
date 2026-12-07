@@ -11,7 +11,7 @@ if (!/^\d+\.\d+\.\d+$/.test(version.version) || version.version!==packageInfo.ve
   throw new Error('Check version.json and the npm package version.');
 }
 await mkdir(path.join(output,'vendor'),{recursive:true});
-for(const f of ['style.css','app.mjs','logic.mjs','map.mjs','terrain.mjs']) await copyFile(path.join(root,f),path.join(output,f));
+for(const f of ['style.css','app.mjs','logic.mjs','map.mjs','terrain.mjs','stars.mjs','network.html','network.mjs','network.css']) await copyFile(path.join(root,f),path.join(output,f));
 const html=await readFile(path.join(root,'index.html'),'utf8');
 if(!html.includes('SKYSUMMIT_VERSION'))throw new Error('Missing version slot in index.html.');
 await writeFile(path.join(output,'index.html'),html.replace('SKYSUMMIT_VERSION',version.version+' · '+version.build));

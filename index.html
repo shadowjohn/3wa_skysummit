@@ -7,26 +7,32 @@
 <title>抬頭寶 | SkySummit</title>
 <link rel="stylesheet" href="./style.css">
 <link rel="icon" href="data:,">
-<script type="importmap">{"imports":{"three":"https://3wa.tw/inc/javascript/easymap8/vendor/three/three.module.min.js"}}</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src 'self' https://network.skysummit.local; img-src 'self' data:; style-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'">
 <script defer src="./vendor/astronomy.browser.min.js"></script>
 <script type="module" src="./app.mjs"></script>
 </head>
 <body>
 <main>
 <header><div class="identity"><button class="logo" id="cover-open" type="button" aria-label="查看抬頭寶封面"><img alt="" src="./art/icon.png" width="42" height="42"></button><div><h1>抬頭寶</h1><p>SKYSUMMIT</p></div></div><span class="badge">觀測原型</span></header>
-<section class="view" aria-label="方向觀測窗">
+<nav class="tabs" aria-label="觀測頁籤"><button id="tab-sky" aria-pressed="true" aria-controls="sky-page">觀星 AR</button><button id="tab-map" aria-pressed="false" aria-controls="map-page">目前位置</button><button id="tab-compass" aria-pressed="false" aria-controls="compass-page">指北針</button></nav>
+<section id="sky-page" aria-label="觀星 AR">
+<section class="view" aria-label="方向觀測窗"><video id="ar-video" muted autoplay playsinline aria-hidden="true"></video>
   <canvas id="sky" aria-hidden="true"></canvas>
   <div class="view-top"><span id="site">臺中 · 固定測試點</span><span id="time"></span></div>
-  <div class="crosshair" aria-hidden="true"></div>
+  <div class="crosshair" aria-hidden="true"></div><div id="moon-guide" hidden aria-hidden="true"><span>↑</span></div>
   <div class="view-bottom"><span id="heading"></span><span id="terrain-state">尚未載入地形</span></div>
 </section>
+<div class="ar-controls"><button id="camera-toggle" type="button" aria-pressed="false">相機</button><label for="opacity">相機透明度 <output id="opacity-value">50%</output></label><input id="opacity" type="range" min="0" max="100" value="50" aria-label="相機透明度"></div><p class="hint ar-hint" id="camera-state" role="status">相機尚未開啟</p>
 <div id="terrain-credit" class="terrain-credit"></div><section class="readout" aria-live="polite"><div><p class="eyebrow">觀測目標</p><h2 id="target-name">月亮</h2><p id="target-detail">正在計算位置…</p></div><button type="button" id="moon">找月亮</button></section>
 <div class="controls">
 <select id="demo" aria-label="月相演示"><option value="">月相演示</option><option value="2026-12-12T09:30:00Z">眉月</option><option value="2026-12-17T11:00:00Z">上弦月</option><option value="2026-12-24T12:00:00Z">滿月</option></select><button type="button" id="now">回到現在</button><button type="button" id="sensors">手機指向</button><button type="button" id="gps">使用我的位置</button><button type="button" id="align">對月校正</button><button type="button" id="terrain">載入地形</button>
 </div>
 <p class="hint" id="hint" role="status">拖曳天空改變方向，或按「找月亮」把視線移到月亮附近。</p>
-<details id="map-card"><summary>在 E8 查看觀測點</summary><div id="e8" aria-label="EasyMap8 地圖"></div><p id="map-status" class="hint">開啟時會連線讀取 E8 地圖資源。</p></details>
-<p class="privacy">定位只留在這個頁面，不記錄軌跡。未載入地形時，只以幾何地平線判斷，不保證肉眼可見。</p>
+</section>
+<section id="map-page" class="tab-panel" hidden aria-label="目前位置"><div class="panel-line"><div><h2>目前位置</h2><p id="map-status" class="hint" role="status">等待 GPS 定位</p></div><button type="button" id="recenter">回到定位點</button></div><p id="map-position" class="hint"></p><p class="map-credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></p></section>
+<section id="compass-page" class="tab-panel" hidden aria-label="指北針"><h2>指北針</h2><p class="hint">放平手機，以頂端指向想看的方向。</p><div class="compass-dial" aria-hidden="true"><b class="north">北</b><b class="east">東</b><b class="south">南</b><b class="west">西</b><div id="compass-needle"><span>▲</span><span>▼</span></div></div><p id="compass-value">等待方向資料</p><p id="compass-source" class="hint">羅盤會受金屬與磁場干擾。</p><button type="button" id="compass-enable">啟用手機指向</button></section>
+<iframe id="network-frame" title="EasyMap8｜OpenStreetMap" sandbox="allow-scripts allow-same-origin" allow="camera 'none'; microphone 'none'; geolocation 'none'" class="network-off" tabindex="-1" aria-hidden="true"></iframe>
+<p class="privacy">相機畫面不錄製、不上傳；定位不儲存、不記錄軌跡。地形與 OSM 會連線讀取目前區域的圖資。標示是計算方位，不保證肉眼可見。</p>
 <p class="privacy" id="app-version">SKYSUMMIT_VERSION</p>
 <noscript>請開啟 JavaScript 才能計算月亮位置。</noscript>
 </main>

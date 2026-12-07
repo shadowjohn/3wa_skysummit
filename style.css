@@ -4,7 +4,7 @@ main{width:min(100% - 28px,900px);margin:auto;padding:22px 0 max(20px,env(safe-a
 header,.identity,.readout,.view-top,.view-bottom,.controls{display:flex;align-items:center}
 header,.readout,.view-top,.view-bottom{justify-content:space-between;gap:12px}.identity{gap:10px}.logo{color:var(--accent);font-size:34px;line-height:1}
 h1,h2,p{margin:0}.identity h1{font-size:23px}.identity p,.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--muted)}.badge{color:var(--accent);border:1px solid #826657;border-radius:99px;padding:5px 10px;font-size:12px}
-.view{height:clamp(295px,54dvh,530px);position:relative;margin-top:15px;border:1px solid #644f65;border-radius:22px;overflow:hidden;background:#17152b}
+.view{height:clamp(295px,54dvh,530px);position:relative;margin-top:15px;border:1px solid #644f65;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#15152e 0%,#2e243e 65%,#603a51 100%)}
 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
 .view-top,.view-bottom,.crosshair{position:absolute;pointer-events:none}
 .view-top,.view-bottom{left:14px;right:14px;font-size:12px;color:#f5dceb;text-shadow:0 1px 5px #000}.view-top{top:13px}.view-bottom{bottom:13px}
@@ -30,3 +30,25 @@ button,summary,select{font:inherit}button,select{min-height:44px;padding:7px 12p
 .cover-bottom{position:absolute;bottom:0;left:0;right:0;padding:0 24px max(24px,calc(env(safe-area-inset-bottom) + 18px))}
 #cover-start{width:100%;height:54px;border-color:#f7d4a6;border-radius:27px;background:#f4cfaa;color:#251727;font-weight:730;display:block}
 .cover-bottom p{text-align:center;color:#f2decf;font-size:12px;margin-top:12px}
+
+[hidden]{display:none!important}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 9px}
+.tabs button{border-radius:12px;font-size:14px;padding:6px}.view{margin-top:0;isolation:isolate}
+#sky,#ar-video{position:absolute;inset:0;width:100%;height:100%}#ar-video{object-fit:cover;opacity:.5;pointer-events:none}
+#sky{z-index:1}.view-top,.view-bottom,.crosshair,#moon-guide{z-index:2}
+.view-top,.view-bottom{background:#10101dc9;border-radius:7px;padding:4px 6px;line-height:1.35}
+.ar-controls{display:grid;grid-template-columns:auto auto minmax(55px,1fr);align-items:center;gap:10px;margin:8px 0 0;font-size:12px;color:var(--muted)}
+.ar-controls input{width:100%;accent-color:var(--accent)}.ar-controls button{min-height:36px}.ar-hint{margin:2px 0 0}
+#moon-guide{position:absolute;pointer-events:none;width:38px;height:38px;display:grid;place-items:center;border:1px solid #ffe6ad;border-radius:50%;background:#2a2035e8;color:#ffe8ab;box-shadow:0 0 16px #f4cd8a88;translate:-50% -50%;font:800 26px/1 system-ui}
+#moon-guide.pulse{animation:moon-pulse .65s ease-in-out 3}@keyframes moon-pulse{50%{opacity:.48;scale:1.25}}
+@media(prefers-reduced-motion:reduce){#moon-guide.pulse{animation:none}}
+.tab-panel{border:1px solid #544354;border-radius:17px;background:#211927;padding:14px}.tab-panel h2{font-size:19px}
+.panel-line{display:flex;justify-content:space-between;align-items:center;gap:9px}
+#network-frame{display:block;height:clamp(295px,55dvh,545px);width:100%;border:1px solid #544354;border-radius:12px;margin-top:8px;background:#241b2a}
+#network-frame.network-off{position:fixed;width:2px;height:2px;opacity:0;pointer-events:none;left:-200px;top:-200px}
+.map-credit{font-size:11px;text-align:right;margin-top:6px}.map-credit a{color:#e9caad}
+#compass-page{text-align:center}.compass-dial{position:relative;width:min(64vw,260px);aspect-ratio:1;margin:24px auto 18px;border-radius:50%;border:1px solid #b88f86;background:radial-gradient(circle,#352840 0 43%,transparent 44%),repeating-conic-gradient(#947286 0deg 1deg,#261d32 1deg 15deg)}
+.compass-dial b{position:absolute;background:#261d32;border-radius:50%;width:30px;line-height:30px;z-index:1}
+.north{top:0;left:50%;translate:-50% 0;color:#ffbe89}.east{right:0;top:50%;translate:0 -50%}.south{bottom:0;left:50%;translate:-50% 0}.west{left:0;top:50%;translate:0 -50%}
+#compass-needle{position:absolute;inset:20%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(39px,14vw,70px);line-height:.69;color:#ffc286}
+#compass-needle span+span{color:#b7a7bf}#compass-value{font-size:25px;color:var(--accent);font-variant-numeric:tabular-nums}#compass-enable{margin-top:8px}

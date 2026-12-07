@@ -8,6 +8,7 @@ export const DEMO_TIME = '2026-12-24T12:00:00Z';
 export const BODIES = [
   ['Moon', '月亮', '#ffdcaa'],
   ['Venus', '金星', '#fff2c9'],
+  ['Mercury', '水星', '#dbcfba'],
   ['Jupiter', '木星', '#f5e1c8'],
   ['Mars', '火星', '#f1a991'],
   ['Saturn', '土星', '#e7dbe0'],
@@ -39,8 +40,10 @@ export function project(target, view, width, height) {
   const up = [-Math.sin(az)*Math.sin(alt), -Math.cos(az)*Math.sin(alt), Math.cos(alt)];
   const vector = direction(target.az,target.alt), z = dot(vector,forward);
   if(z <= 0) return null;
-  const focal = Math.min(width,height) / (2*Math.tan(29*rad));
-  return { x:width/2 + focal*dot(vector,right)/z, y:height/2 - focal*dot(vector,up)/z };
+  const focal = view.focal || Math.min(width,height) / (2*Math.tan(29*rad));
+  const x=focal*dot(vector,right)/z,y=-focal*dot(vector,up)/z;
+  const r=(view.roll||0)*rad, c=Math.cos(r), s=Math.sin(r);
+  return {x:width/2+x*c-y*s,y:height/2+x*s+y*c};
 }
 export function deviceLook(alpha, beta, gamma) {
   if (![alpha,beta,gamma].every(Number.isFinite)) return null;
@@ -75,4 +78,18 @@ export function brightLimbAngle(moon,sun,view,w,h) {
   const q={az:wrapAz(Math.atan2(v[0],v[1])/rad),alt:Math.atan2(v[2],Math.hypot(v[0],v[1]))/rad};
   const p=project(moon,view,w,h), q2=project(q,view,w,h);
   return p&&q2?Math.atan2(q2.y-p.y,q2.x-p.x):0;
+}
+
+export function moonGuide(target,view,w,h) {
+  if(separation(target,view)<3)return {centered:true};
+  const p=project(target,view,w,h);
+  let dx=p?.x-w/2,dy=p?.y-h/2;
+  if(!p){
+    const da=deltaAz(target.az,view.az),de=target.alt-view.alt,r=(view.roll||0)*rad;
+    dx=da*Math.cos(r)+de*Math.sin(r);dy=da*Math.sin(r)-de*Math.cos(r);
+  }
+  const r=Math.max(1,Math.hypot(dx,dy));
+  const limit=Math.min((w/2-26)/Math.max(.001,Math.abs(dx)),(h/2-48)/Math.max(.001,Math.abs(dy)));
+  const k=Math.max(0,Math.min(limit,Math.max(.76,48/r)));
+  return {centered:false,x:w/2+dx*k,y:h/2+dy*k,rotation:Math.atan2(dx,-dy)/rad};
 }

@@ -1,7 +1,17 @@
 import {destination,loadScript} from './map.mjs';
 import {rad,wrapAz} from './logic.mjs';
 const root='https://3wa.tw/inc/javascript/cesium/Cesium-1.141/Build/Cesium/';
-let lib;
+let lib, cachedToken, cachedProvider;
+async function getProvider(C,token){
+  if(!cachedProvider||token!==cachedToken){
+    cachedToken=token;
+    cachedProvider=(async()=>{
+      const resource=token?await C.IonResource.fromAssetId(1,{accessToken:token}):null;
+      return {resource,provider:await C.CesiumTerrainProvider.fromUrl(resource||'https://3wa.tw/data/terrain20M/all_taiwan')};
+    })().catch(e=>{cachedProvider=null;throw e;});
+  }
+  return cachedProvider;
+}
 async function library() {
   if(!lib) lib=(async()=>{window.CESIUM_BASE_URL=root;await loadScript(root+'Cesium.js');return window.Cesium;})()
     .catch(e=>{lib=null;throw e;});
@@ -17,10 +27,7 @@ export function horizonAt(profile,az) {
 export function looksVisible(alt,az,profile) {return alt>=horizonAt(profile,az);}
 export async function terrainProfile(position, token) {
   const C=await library();
-  const resource=token ? await C.IonResource.fromAssetId(1,{accessToken:token}) : null;
-  const provider=resource
-    ? await C.CesiumTerrainProvider.fromUrl(resource)
-    : await C.CesiumTerrainProvider.fromUrl('https://3wa.tw/data/terrain20M/all_taiwan');
+  const {resource,provider}=await getProvider(C,token);
   const origin=C.Cartographic.fromDegrees(position.longitude,position.latitude);
   const distances=[.15,.35,.75,1.25,2,3.5,6,9,14,22,34,51,75];
   const points=[];

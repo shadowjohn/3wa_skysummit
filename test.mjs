@@ -49,3 +49,31 @@ test('月面亮區隨月相改變，亮側朝向太陽',()=>{
  close(brightLimbAngle(sight,{az:90,alt:0},sight,400,300),0);
  close(Math.abs(brightLimbAngle(sight,{az:270,alt:0},sight,400,300)),Math.PI);
 });
+
+test('站在臺中：北極星在北方且仰角接近緯度；南十字星只在部分時刻露出',async()=>{
+ const {starPositions,PATTERNS,STARS}=await import('./stars.mjs');
+ assert.equal(new Set(STARS.map(x=>x[0])).size,31);
+ assert.equal(PATTERNS[0][1].length,7);
+ const values=starPositions(A,new Date(DEMO_TIME),POSE);
+ const pol=values.find(x=>x.key==='Polaris');
+ assert.ok(Math.abs(deltaAz(pol.az,0))<1.5);close(pol.alt,POSE.latitude,1.4);
+ const culminations=Array.from({length:24},(_,i)=>starPositions(A,new Date(Date.parse(DEMO_TIME)+i*3600000),POSE).find(x=>x.key==='Acrux').alt);
+ assert.ok(Math.min(...culminations)<0&&Math.max(...culminations)>1&&Math.max(...culminations)<5);
+});
+test('找月亮箭頭跨正北、出框、只能提示不能代替轉動',async()=>{
+ const {moonGuide}=await import('./logic.mjs');
+ const view={az:350,alt:10};const before={...view};
+ assert.ok(moonGuide({az:10,alt:10},view,390,440).x>195);
+ const off=moonGuide({az:170,alt:10},view,390,440);
+ assert.ok(off.x>=25&&off.x<=365&&off.y>=47&&off.y<=393);
+ assert.deepEqual(moonGuide(view,view,390,440),{centered:true});
+ assert.deepEqual(view,before);
+ const up=moonGuide({az:350,alt:35},view,390,440);assert.ok(up.y<220);
+});
+test('行星是即時計算，木星金星土星水星都在資料來源',async()=>{
+ const {BODIES}=await import('./logic.mjs');
+ for(const key of ['Mercury','Venus','Jupiter','Saturn']){
+   assert.ok(BODIES.some(x=>x[0]===key));
+   assert.ok(Number.isFinite(coordinates(A,key,new Date(DEMO_TIME),POSE).alt));
+ }
+});

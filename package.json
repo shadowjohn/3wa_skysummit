@@ -3,7 +3,7 @@
     "astronomy-engine": "2.1.19"
   },
   "name": "3wa_skysummit",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "scripts": {
     "test": "node --test test.mjs",
     "build": "node build.mjs",
